@@ -4,10 +4,10 @@ import utilStyles from '../styles/utils.module.scss'; // CSS module with scoped 
 import Link from 'next/link'; // Next.js component for client-side navigation between routes
 import Date from '../components/date'; // Component that formats an ISO date string for display
 
-import { getSortedPostsData } from '../lib/posts'; // Helper that reads markdown posts and returns sorted metadata
+import { getSortedList } from '../lib/data'; // WordPress REST data via got
 
 export async function getStaticProps() { // data hook that runs at build time
-    const allPostsData = getSortedPostsData(); // Load all post ids, titles, and dates from /posts
+    const allPostsData = await getSortedList(); // Load post list from custom WP endpoint
     return { // return data to the page component as props
         props: { // Props object
             allPostsData, // Sorted post metadata array
@@ -33,7 +33,7 @@ export default function Home({ allPostsData }) { // Home page component
                 <ul className={utilStyles.list}>
                     {allPostsData.map(({ id, date, title }) => ( // Map each post's id, date, and title into a list item
                         <li className={utilStyles.listItem} key={id}>
-                            <Link href={`/posts/${id}`}>{title}</Link>
+                            <Link href={`/${id}`}>{title}</Link>
                             <br />
                             <small className={utilStyles.lightText}>
                                 <Date dateString={date} />
